@@ -12,6 +12,23 @@ An interactive Python and Streamlit project exploring short-term financial time-
 - Explore whether TF-IDF features from news headlines improve forecasting compared with a price-only control model.
 - Display prices in USD or IDR.
 
+## Research results
+
+In a separate research implementation, Ridge regression and Random Forest were benchmarked against an unchanged-price baseline using 59 days of historical 15-minute bars. The evaluation covered seven asset/horizon combinations: SPY and NVDA at 1 and 2 hours, and BTC at 1, 2 and 24 hours.
+
+| Evaluation | Historical result |
+| --- | --- |
+| Baseline | Unchanged price at forecast time |
+| Metric | Mean absolute error (MAE) |
+| Largest reported improvement | 2.67% lower MAE for the one-hour SPY Random Forest forecast |
+| BTC results | Neither model beat the baseline at the three tested horizons |
+
+Relative MAE improvement is calculated as (baseline MAE − model MAE) / baseline MAE × 100%. These retrospective findings are preliminary. The historical window is limited, overlapping forecast targets reduce the effective sample size, and the best result across several comparisons requires independent confirmation.
+
+## Current development
+
+A separate research implementation is developing a PostgreSQL-based Bitcoin market-data collection pipeline with timestamp preservation, data-quality checks, repeatable processing and automated regression testing. Local validation is ongoing, and hosted collector verification and production release remain pending. The public dashboard uses SQLite for its forecast archive.
+
 ## Technologies
 
 Python, pandas, scikit-learn, Plotly, Streamlit, SQLite, Yahoo Finance and Kraken.
